@@ -1,0 +1,27 @@
+{
+  "name": "compras-api",
+  "version": "1.0.0",
+  "description": "Purchases REST API with Express, JWT and an in-memory database",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "mocha",
+    "test:console": "mocha --reporter spec"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "chai": "^4.5.0",
+    "dotenv": "^18.0.10",
+    "mocha": "^10.8.2",
+    "mochawesome": "^8.1.1"
+  }
+}

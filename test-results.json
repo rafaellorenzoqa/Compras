@@ -1,0 +1,1075 @@
+[
+  {
+    "id": "TC01",
+    "name": "Login with valid seeded user (alice)",
+    "operation": "POST /auth/login",
+    "status": 200,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "alice@example.com",
+        "password": "alice123"
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "tokenType": {
+          "type": "string",
+          "example": "Bearer"
+        },
+        "expiresIn": {
+          "type": "string",
+          "example": "1h"
+        },
+        "user": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    "responseStatus": 200,
+    "responseBody": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYyNTg0NDksImV4cCI6MTc5NjI2MjA0OX0.j9tdVSuZx0IKnfNh84yjZd33QPFpgI3exWIEX8ZCFJ8",
+      "tokenType": "Bearer",
+      "expiresIn": "1h",
+      "user": {
+        "id": 1,
+        "name": "Alice Silva",
+        "email": "alice@example.com",
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      }
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC02",
+    "name": "Health check",
+    "operation": "GET /health",
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/health",
+      "headers": {},
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "example": "UP"
+        },
+        "uptimeSeconds": {
+          "type": "integer"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "database": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "example": "in-memory"
+            }
+          }
+        }
+      }
+    },
+    "responseStatus": 200,
+    "responseBody": {
+      "status": "UP",
+      "uptimeSeconds": 1732,
+      "timestamp": "2026-12-03T00:40:49.393Z",
+      "database": {
+        "status": "UP",
+        "type": "in-memory"
+      }
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC03",
+    "name": "Register new user",
+    "operation": "POST /auth/register",
+    "status": 201,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/auth/register",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "name": "Schema Tester",
+        "email": "schema.test.1796258448958@example.com",
+        "password": "tester123"
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "responseStatus": 201,
+    "responseBody": {
+      "id": 3,
+      "name": "Schema Tester",
+      "email": "schema.test.1796258448958@example.com",
+      "createdAt": "2026-12-03T00:40:49.415Z"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC04",
+    "name": "Register with missing fields (name/password absent)",
+    "operation": "POST /auth/register",
+    "status": 400,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/auth/register",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "x@example.com"
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 400,
+    "responseBody": {
+      "error": "Validation failed",
+      "details": [
+        "name must have at least 2 characters",
+        "password must have at least 6 characters"
+      ]
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC05",
+    "name": "Register with already registered email",
+    "operation": "POST /auth/register",
+    "status": 409,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/auth/register",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "name": "Alice Dup",
+        "email": "alice@example.com",
+        "password": "alice123"
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 409,
+    "responseBody": {
+      "error": "Email already registered"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC06",
+    "name": "Login with missing password",
+    "operation": "POST /auth/login",
+    "status": 400,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "alice@example.com"
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 400,
+    "responseBody": {
+      "error": "email and password are required"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC07",
+    "name": "Login with wrong password",
+    "operation": "POST /auth/login",
+    "status": 401,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "alice@example.com",
+        "password": "wrong-password"
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 401,
+    "responseBody": {
+      "error": "Invalid email or password"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC08",
+    "name": "List products",
+    "operation": "GET /products",
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/products",
+      "headers": {},
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "example": 24.9
+          },
+          "stock": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "responseStatus": 200,
+    "responseBody": [
+      {
+        "id": 1,
+        "name": "Rice 5kg",
+        "description": "Long grain white rice",
+        "price": 24.9,
+        "stock": 98,
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      },
+      {
+        "id": 2,
+        "name": "Black Beans 1kg",
+        "description": "Carioca black beans",
+        "price": 8.5,
+        "stock": 147,
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      },
+      {
+        "id": 3,
+        "name": "Olive Oil 500ml",
+        "description": "Extra virgin olive oil",
+        "price": 39.9,
+        "stock": 40,
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      },
+      {
+        "id": 4,
+        "name": "Coffee 500g",
+        "description": "Roasted and ground coffee",
+        "price": 18.75,
+        "stock": 79,
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      },
+      {
+        "id": 5,
+        "name": "Milk 1L",
+        "description": "Whole UHT milk",
+        "price": 5.2,
+        "stock": 194,
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      },
+      {
+        "id": 6,
+        "name": "Pasta 500g",
+        "description": "Spaghetti pasta",
+        "price": 4.99,
+        "stock": 120,
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      },
+      {
+        "id": 7,
+        "name": "Sugar 1kg",
+        "description": "Refined sugar",
+        "price": 4.3,
+        "stock": 90,
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      },
+      {
+        "id": 8,
+        "name": "Dish Soap 500ml",
+        "description": "Neutral dish soap",
+        "price": 2.99,
+        "stock": 60,
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      }
+    ],
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC09",
+    "name": "Get existing product (id 1)",
+    "operation": "GET /products/{id}",
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/products/1",
+      "headers": {},
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number",
+          "example": 24.9
+        },
+        "stock": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "responseStatus": 200,
+    "responseBody": {
+      "id": 1,
+      "name": "Rice 5kg",
+      "description": "Long grain white rice",
+      "price": 24.9,
+      "stock": 98,
+      "createdAt": "2026-12-03T00:12:20.922Z"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC10",
+    "name": "Get product with non-numeric id",
+    "operation": "GET /products/{id}",
+    "status": 400,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/products/abc",
+      "headers": {},
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 400,
+    "responseBody": {
+      "error": "Invalid product id"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC11",
+    "name": "Get non-existent product (id 9999)",
+    "operation": "GET /products/{id}",
+    "status": 404,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/products/9999",
+      "headers": {},
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 404,
+    "responseBody": {
+      "error": "Product not found"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC12",
+    "name": "Create purchase (product 3 x1, product 5 x2)",
+    "operation": "POST /purchases",
+    "status": 201,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/purchases",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYyNTg0NDksImV4cCI6MTc5NjI2MjA0OX0.j9tdVSuZx0IKnfNh84yjZd33QPFpgI3exWIEX8ZCFJ8",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "items": [
+          {
+            "productId": 3,
+            "quantity": 1
+          },
+          {
+            "productId": 5,
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "userId": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "productId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "subtotal": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "responseStatus": 201,
+    "responseBody": {
+      "id": 3,
+      "userId": 1,
+      "items": [
+        {
+          "productId": 3,
+          "name": "Olive Oil 500ml",
+          "unitPrice": 39.9,
+          "quantity": 1,
+          "subtotal": 39.9
+        },
+        {
+          "productId": 5,
+          "name": "Milk 1L",
+          "unitPrice": 5.2,
+          "quantity": 2,
+          "subtotal": 10.4
+        }
+      ],
+      "total": 50.3,
+      "createdAt": "2026-12-03T00:40:49.473Z"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC13",
+    "name": "Create purchase with empty items array",
+    "operation": "POST /purchases",
+    "status": 400,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/purchases",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYyNTg0NDksImV4cCI6MTc5NjI2MjA0OX0.j9tdVSuZx0IKnfNh84yjZd33QPFpgI3exWIEX8ZCFJ8",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "items": []
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 400,
+    "responseBody": {
+      "error": "items must be a non-empty array"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC14",
+    "name": "Create purchase without token",
+    "operation": "POST /purchases",
+    "status": 401,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/purchases",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 401,
+    "responseBody": {
+      "error": "Missing Bearer token"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC15",
+    "name": "Create purchase with non-existent product",
+    "operation": "POST /purchases",
+    "status": 404,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/purchases",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYyNTg0NDksImV4cCI6MTc5NjI2MjA0OX0.j9tdVSuZx0IKnfNh84yjZd33QPFpgI3exWIEX8ZCFJ8",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "items": [
+          {
+            "productId": 9999,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 404,
+    "responseBody": {
+      "error": "Product 9999 not found"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC16",
+    "name": "Create purchase exceeding stock",
+    "operation": "POST /purchases",
+    "status": 422,
+    "request": {
+      "method": "POST",
+      "url": "http://localhost:3000/purchases",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYyNTg0NDksImV4cCI6MTc5NjI2MjA0OX0.j9tdVSuZx0IKnfNh84yjZd33QPFpgI3exWIEX8ZCFJ8",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 100000
+          }
+        ]
+      }
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 422,
+    "responseBody": {
+      "error": "Insufficient stock for \"Rice 5kg\" (available: 98)"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC17",
+    "name": "List purchases of authenticated user",
+    "operation": "GET /purchases",
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/purchases",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYyNTg0NDksImV4cCI6MTc5NjI2MjA0OX0.j9tdVSuZx0IKnfNh84yjZd33QPFpgI3exWIEX8ZCFJ8"
+      },
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "unitPrice": {
+                  "type": "number"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "subtotal": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "responseStatus": 200,
+    "responseBody": [
+      {
+        "id": 1,
+        "userId": 1,
+        "items": [
+          {
+            "productId": 1,
+            "name": "Rice 5kg",
+            "unitPrice": 24.9,
+            "quantity": 2,
+            "subtotal": 49.8
+          },
+          {
+            "productId": 4,
+            "name": "Coffee 500g",
+            "unitPrice": 18.75,
+            "quantity": 1,
+            "subtotal": 18.75
+          }
+        ],
+        "total": 68.55,
+        "createdAt": "2026-12-03T00:12:20.922Z"
+      },
+      {
+        "id": 3,
+        "userId": 1,
+        "items": [
+          {
+            "productId": 3,
+            "name": "Olive Oil 500ml",
+            "unitPrice": 39.9,
+            "quantity": 1,
+            "subtotal": 39.9
+          },
+          {
+            "productId": 5,
+            "name": "Milk 1L",
+            "unitPrice": 5.2,
+            "quantity": 2,
+            "subtotal": 10.4
+          }
+        ],
+        "total": 50.3,
+        "createdAt": "2026-12-03T00:40:49.473Z"
+      }
+    ],
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC18",
+    "name": "List purchases without token",
+    "operation": "GET /purchases",
+    "status": 401,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/purchases",
+      "headers": {},
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 401,
+    "responseBody": {
+      "error": "Missing Bearer token"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC19",
+    "name": "Get own purchase (id 1, belongs to alice)",
+    "operation": "GET /purchases/{id}",
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/purchases/1",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYyNTg0NDksImV4cCI6MTc5NjI2MjA0OX0.j9tdVSuZx0IKnfNh84yjZd33QPFpgI3exWIEX8ZCFJ8"
+      },
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "userId": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "productId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "subtotal": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "responseStatus": 200,
+    "responseBody": {
+      "id": 1,
+      "userId": 1,
+      "items": [
+        {
+          "productId": 1,
+          "name": "Rice 5kg",
+          "unitPrice": 24.9,
+          "quantity": 2,
+          "subtotal": 49.8
+        },
+        {
+          "productId": 4,
+          "name": "Coffee 500g",
+          "unitPrice": 18.75,
+          "quantity": 1,
+          "subtotal": 18.75
+        }
+      ],
+      "total": 68.55,
+      "createdAt": "2026-12-03T00:12:20.922Z"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC20",
+    "name": "Get purchase without token",
+    "operation": "GET /purchases/{id}",
+    "status": 401,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/purchases/1",
+      "headers": {},
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 401,
+    "responseBody": {
+      "error": "Missing Bearer token"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "TC21",
+    "name": "Get non-existent purchase (id 9999)",
+    "operation": "GET /purchases/{id}",
+    "status": 404,
+    "request": {
+      "method": "GET",
+      "url": "http://localhost:3000/purchases/9999",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYyNTg0NDksImV4cCI6MTc5NjI2MjA0OX0.j9tdVSuZx0IKnfNh84yjZd33QPFpgI3exWIEX8ZCFJ8"
+      },
+      "body": null
+    },
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responseStatus": 404,
+    "responseBody": {
+      "error": "Purchase not found"
+    },
+    "errors": [],
+    "verdict": "PASS"
+  }
+]

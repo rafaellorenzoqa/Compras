@@ -1,0 +1,1962 @@
+{
+  "meta": {
+    "funcionalidade": "Pedidos",
+    "url": "http://localhost:3000",
+    "swagger": "swagger.json",
+    "versao_swagger": "OpenAPI 3.0.3",
+    "titulo_swagger": "Compras API",
+    "dados_banco": "Produtos e Usuários",
+    "arquivo_dados": "README.md",
+    "executado_em": "2026-12-04T01:00:39.575Z",
+    "total_variacoes": 22,
+    "variacoes_sem_caso": [],
+    "casos_fora_do_inventario": [],
+    "resumo": {
+      "testes": 22,
+      "conforme": 21,
+      "nao_conforme": 0,
+      "nao_verificado": 0,
+      "nao_executado": 1,
+      "erro_execucao": 0,
+      "com_avisos": 0
+    }
+  },
+  "casos": [
+    {
+      "id": "PREP01",
+      "titulo": "Login da Alice para obter token",
+      "operacao": "POST /auth/login",
+      "status_esperado": null,
+      "como_provocar": "",
+      "preparacao": true,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401"
+      ],
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "email": "alice@example.com",
+          "password": "alice123"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1707,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYzNDYwMzksImV4cCI6MTc5NjM0OTYzOX0.K019POF8K7Q7Iv2nc_AXV2_VgBQTZ3gvR8-qBdFOmVA",
+          "tokenType": "Bearer",
+          "expiresIn": "1h",
+          "user": {
+            "id": 1,
+            "name": "Alice Silva",
+            "email": "alice@example.com",
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          }
+        }
+      },
+      "resultado": "preparação"
+    },
+    {
+      "id": "CT01",
+      "titulo": "Health check",
+      "operacao": "GET /health",
+      "status_esperado": "200",
+      "como_provocar": "API de pé",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "503"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "UP"
+          },
+          "uptimeSeconds": {
+            "type": "integer"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "database": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "example": "in-memory"
+              }
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "API is healthy",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/health",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 4,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "status": "UP",
+          "uptimeSeconds": 74,
+          "timestamp": "2026-12-04T01:00:39.274Z",
+          "database": {
+            "status": "UP",
+            "type": "in-memory"
+          }
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "UP"
+          },
+          "uptimeSeconds": {
+            "type": "integer"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "database": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "example": "in-memory"
+              }
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT02",
+      "titulo": "",
+      "operacao": "GET /health",
+      "status_esperado": "503",
+      "como_provocar": "",
+      "preparacao": false,
+      "executado": false,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "503"
+      ],
+      "schema_esperado": null,
+      "content_type_esperado": null,
+      "descricao_status": "API is unhealthy",
+      "resultado": "não executado",
+      "motivo": "Não há como deixar a API insalubre de forma controlada sem alterar a aplicação"
+    },
+    {
+      "id": "CT03",
+      "titulo": "Cadastro de usuário novo",
+      "operacao": "POST /auth/register",
+      "status_esperado": "201",
+      "como_provocar": "E-mail único via timestamp",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "User created",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "name": "Teste Schema",
+          "email": "teste17963460392770@example.com",
+          "password": "senha123"
+        }
+      },
+      "resposta": {
+        "status": 201,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 70,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 3,
+          "name": "Teste Schema",
+          "email": "teste17963460392770@example.com",
+          "createdAt": "2026-12-04T01:00:39.345Z"
+        }
+      },
+      "status_recebido": "201",
+      "status_schema_aplicado": "201",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT04",
+      "titulo": "Cadastro sem campos obrigatórios",
+      "operacao": "POST /auth/register",
+      "status_esperado": "400",
+      "como_provocar": "Corpo vazio",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {}
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 5,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Validation failed",
+          "details": [
+            "name must have at least 2 characters",
+            "email is invalid",
+            "password must have at least 6 characters"
+          ]
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT05",
+      "titulo": "Cadastro com e-mail já existente",
+      "operacao": "POST /auth/register",
+      "status_esperado": "409",
+      "como_provocar": "E-mail da Alice (seed)",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Email already registered",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "name": "Alice Silva",
+          "email": "alice@example.com",
+          "password": "alice123"
+        }
+      },
+      "resposta": {
+        "status": 409,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 70,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Email already registered"
+        }
+      },
+      "status_recebido": "409",
+      "status_schema_aplicado": "409",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT06",
+      "titulo": "Login válido",
+      "operacao": "POST /auth/login",
+      "status_esperado": "200",
+      "como_provocar": "Credenciais da Alice",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "example": "Bearer"
+          },
+          "expiresIn": {
+            "type": "string",
+            "example": "1h"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Authenticated",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "email": "alice@example.com",
+          "password": "alice123"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 21,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYzNDYwMzksImV4cCI6MTc5NjM0OTYzOX0.K019POF8K7Q7Iv2nc_AXV2_VgBQTZ3gvR8-qBdFOmVA",
+          "tokenType": "Bearer",
+          "expiresIn": "1h",
+          "user": {
+            "id": 1,
+            "name": "Alice Silva",
+            "email": "alice@example.com",
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          }
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "example": "Bearer"
+          },
+          "expiresIn": {
+            "type": "string",
+            "example": "1h"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT07",
+      "titulo": "Login sem campos",
+      "operacao": "POST /auth/login",
+      "status_esperado": "400",
+      "como_provocar": "Corpo vazio",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {}
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "email and password are required"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT08",
+      "titulo": "Login com senha errada",
+      "operacao": "POST /auth/login",
+      "status_esperado": "401",
+      "como_provocar": "Senha incorreta da Alice",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "email": "alice@example.com",
+          "password": "senhaerrada"
+        }
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 21,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Invalid email or password"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT09",
+      "titulo": "Listar produtos",
+      "operacao": "GET /products",
+      "status_esperado": "200",
+      "como_provocar": "Sem parâmetros",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200"
+      ],
+      "schema_esperado": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number",
+              "example": 24.9
+            },
+            "stock": {
+              "type": "integer"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Product list",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/products",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": [
+          {
+            "id": 1,
+            "name": "Rice 5kg",
+            "description": "Long grain white rice",
+            "price": 24.9,
+            "stock": 98,
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          },
+          {
+            "id": 2,
+            "name": "Black Beans 1kg",
+            "description": "Carioca black beans",
+            "price": 8.5,
+            "stock": 147,
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          },
+          {
+            "id": 3,
+            "name": "Olive Oil 500ml",
+            "description": "Extra virgin olive oil",
+            "price": 39.9,
+            "stock": 40,
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          },
+          {
+            "id": 4,
+            "name": "Coffee 500g",
+            "description": "Roasted and ground coffee",
+            "price": 18.75,
+            "stock": 79,
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          },
+          {
+            "id": 5,
+            "name": "Milk 1L",
+            "description": "Whole UHT milk",
+            "price": 5.2,
+            "stock": 194,
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          },
+          {
+            "id": 6,
+            "name": "Pasta 500g",
+            "description": "Spaghetti pasta",
+            "price": 4.99,
+            "stock": 120,
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          },
+          {
+            "id": 7,
+            "name": "Sugar 1kg",
+            "description": "Refined sugar",
+            "price": 4.3,
+            "stock": 90,
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          },
+          {
+            "id": 8,
+            "name": "Dish Soap 500ml",
+            "description": "Neutral dish soap",
+            "price": 2.99,
+            "stock": 60,
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          }
+        ]
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number",
+              "example": 24.9
+            },
+            "stock": {
+              "type": "integer"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT10",
+      "titulo": "Produto existente",
+      "operacao": "GET /products/{id}",
+      "status_esperado": "200",
+      "como_provocar": "ID 1 (Rice 5kg)",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "example": 24.9
+          },
+          "stock": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Product",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/products/1",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 1,
+          "name": "Rice 5kg",
+          "description": "Long grain white rice",
+          "price": 24.9,
+          "stock": 98,
+          "createdAt": "2026-12-04T00:59:30.853Z"
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "example": 24.9
+          },
+          "stock": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT11",
+      "titulo": "ID inválido",
+      "operacao": "GET /products/{id}",
+      "status_esperado": "400",
+      "como_provocar": "ID não numérico",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/products/abc",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Invalid product id"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT12",
+      "titulo": "Produto inexistente",
+      "operacao": "GET /products/{id}",
+      "status_esperado": "404",
+      "como_provocar": "ID 999999",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/products/999999",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Product not found"
+        }
+      },
+      "status_recebido": "404",
+      "status_schema_aplicado": "404",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT13",
+      "titulo": "Listar compras da Alice",
+      "operacao": "GET /purchases",
+      "status_esperado": "200",
+      "como_provocar": "Token válido",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "userId": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "unitPrice": {
+                    "type": "number"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "subtotal": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "total": {
+              "type": "number"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Purchase list",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 4,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": [
+          {
+            "id": 1,
+            "userId": 1,
+            "items": [
+              {
+                "productId": 1,
+                "name": "Rice 5kg",
+                "unitPrice": 24.9,
+                "quantity": 2,
+                "subtotal": 49.8
+              },
+              {
+                "productId": 4,
+                "name": "Coffee 500g",
+                "unitPrice": 18.75,
+                "quantity": 1,
+                "subtotal": 18.75
+              }
+            ],
+            "total": 68.55,
+            "createdAt": "2026-12-04T00:59:30.853Z"
+          }
+        ]
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "userId": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "unitPrice": {
+                    "type": "number"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "subtotal": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "total": {
+              "type": "number"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT14",
+      "titulo": "Listar sem token",
+      "operacao": "GET /purchases",
+      "status_esperado": "401",
+      "como_provocar": "Sem Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Missing Bearer token"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT15",
+      "titulo": "Compra válida",
+      "operacao": "POST /purchases",
+      "status_esperado": "201",
+      "como_provocar": "1 unidade do produto 1 com token da Alice",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "unitPrice": {
+                  "type": "number"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "subtotal": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Purchase created",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": 1,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "resposta": {
+        "status": 201,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 82,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 3,
+          "userId": 1,
+          "items": [
+            {
+              "productId": 1,
+              "name": "Rice 5kg",
+              "unitPrice": 24.9,
+              "quantity": 1,
+              "subtotal": 24.9
+            }
+          ],
+          "total": 24.9,
+          "createdAt": "2026-12-04T01:00:39.485Z"
+        }
+      },
+      "status_recebido": "201",
+      "status_schema_aplicado": "201",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "unitPrice": {
+                  "type": "number"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "subtotal": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT16",
+      "titulo": "Compra sem itens",
+      "operacao": "POST /purchases",
+      "status_esperado": "400",
+      "como_provocar": "Corpo vazio",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {}
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "items must be a non-empty array"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT17",
+      "titulo": "Compra sem token",
+      "operacao": "POST /purchases",
+      "status_esperado": "401",
+      "como_provocar": "Sem Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": 1,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Missing Bearer token"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT18",
+      "titulo": "Compra de produto inexistente",
+      "operacao": "POST /purchases",
+      "status_esperado": "404",
+      "como_provocar": "productId 999999",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": 999999,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "resposta": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Product 999999 not found"
+        }
+      },
+      "status_recebido": "404",
+      "status_schema_aplicado": "404",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT19",
+      "titulo": "Estoque insuficiente",
+      "operacao": "POST /purchases",
+      "status_esperado": "422",
+      "como_provocar": "Quantidade 100000 (estoque do produto 1 é 100)",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Insufficient stock",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": 1,
+              "quantity": 100000
+            }
+          ]
+        }
+      },
+      "resposta": {
+        "status": 422,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Insufficient stock for \"Rice 5kg\" (available: 97)"
+        }
+      },
+      "status_recebido": "422",
+      "status_schema_aplicado": "422",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT20",
+      "titulo": "Compra da Alice",
+      "operacao": "GET /purchases/{id}",
+      "status_esperado": "200",
+      "como_provocar": "Compra id 1 (seed da Alice)",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "unitPrice": {
+                  "type": "number"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "subtotal": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Purchase",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases/1",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 1,
+          "userId": 1,
+          "items": [
+            {
+              "productId": 1,
+              "name": "Rice 5kg",
+              "unitPrice": 24.9,
+              "quantity": 2,
+              "subtotal": 49.8
+            },
+            {
+              "productId": 4,
+              "name": "Coffee 500g",
+              "unitPrice": 18.75,
+              "quantity": 1,
+              "subtotal": 18.75
+            }
+          ],
+          "total": 68.55,
+          "createdAt": "2026-12-04T00:59:30.853Z"
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "unitPrice": {
+                  "type": "number"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "subtotal": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT21",
+      "titulo": "Sem token",
+      "operacao": "GET /purchases/{id}",
+      "status_esperado": "401",
+      "como_provocar": "Sem Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases/1",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Missing Bearer token"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT22",
+      "titulo": "Compra inexistente",
+      "operacao": "GET /purchases/{id}",
+      "status_esperado": "404",
+      "como_provocar": "ID 999999",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Error",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases/999999",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Purchase not found"
+        }
+      },
+      "status_recebido": "404",
+      "status_schema_aplicado": "404",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    }
+  ]
+}

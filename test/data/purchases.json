@@ -1,0 +1,8 @@
+{
+  "seedPurchaseId": 1,
+  "missingPurchaseId": 999999,
+  "valid": { "items": [{ "productId": 1, "quantity": 1 }] },
+  "invalid": {},
+  "unknownProduct": { "items": [{ "productId": 999999, "quantity": 1 }] },
+  "insufficientStock": { "items": [{ "productId": 1, "quantity": 100000 }] }
+}

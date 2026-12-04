@@ -1,0 +1,336 @@
+{
+  "swagger": "swagger.json",
+  "versao": "OpenAPI 3.0.3",
+  "titulo": "Compras API",
+  "servidores": [
+    "http://localhost:3000"
+  ],
+  "base_path": "",
+  "total_operacoes": 8,
+  "total_variacoes": 22,
+  "operacoes": [
+    {
+      "operacao": "GET /health",
+      "resumo": "API health check",
+      "tags": [
+        "Health"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "API is healthy",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "503",
+          "descricao": "API is unhealthy",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "POST /auth/register",
+      "resumo": "Register a new user",
+      "tags": [
+        "Auth"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "name",
+            "email",
+            "password"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "example": "Carla Souza"
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "example": "carla@example.com"
+            },
+            "password": {
+              "type": "string",
+              "minLength": 6,
+              "example": "carla123"
+            }
+          }
+        }
+      },
+      "respostas": [
+        {
+          "status": "201",
+          "descricao": "User created",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "409",
+          "descricao": "Email already registered",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "POST /auth/login",
+      "resumo": "Login and obtain a JWT",
+      "tags": [
+        "Auth"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "email",
+            "password"
+          ],
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email",
+              "example": "alice@example.com"
+            },
+            "password": {
+              "type": "string",
+              "example": "alice123"
+            }
+          }
+        }
+      },
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Authenticated",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "GET /products",
+      "resumo": "List products",
+      "tags": [
+        "Products"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Product list",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "GET /products/{id}",
+      "resumo": "Get a product by id",
+      "tags": [
+        "Products"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [
+        {
+          "nome": "id",
+          "em": "path",
+          "obrigatorio": true,
+          "tipo": "integer"
+        }
+      ],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Product",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "404",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "GET /purchases",
+      "resumo": "List the authenticated user's purchases",
+      "tags": [
+        "Purchases"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Purchase list",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "POST /purchases",
+      "resumo": "Make a purchase",
+      "tags": [
+        "Purchases"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "productId",
+                  "quantity"
+                ],
+                "properties": {
+                  "productId": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "example": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "respostas": [
+        {
+          "status": "201",
+          "descricao": "Purchase created",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "404",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "422",
+          "descricao": "Insufficient stock",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "GET /purchases/{id}",
+      "resumo": "Get one of the authenticated user's purchases",
+      "tags": [
+        "Purchases"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [
+        {
+          "nome": "id",
+          "em": "path",
+          "obrigatorio": true,
+          "tipo": "integer"
+        }
+      ],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Purchase",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "404",
+          "descricao": "Error",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    }
+  ]
+}
