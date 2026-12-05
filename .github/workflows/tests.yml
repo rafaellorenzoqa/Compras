@@ -2,8 +2,8 @@ name: Testes automatizados
 
 on:
   push:
-    branches-ignore:
-      - main
+    branches:
+      - '**'
 
 jobs:
   test:
