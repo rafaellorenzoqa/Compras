@@ -1,0 +1,62 @@
+name: Testes automatizados
+
+on:
+  push:
+    branches-ignore:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PORT: 3000
+      BASE_URL: http://localhost:3000
+      USER_EMAIL: alice@example.com
+      USER_PASSWORD: alice123
+      SWAGGER_PATH: swagger.json
+      LOG_LEVEL: info
+    steps:
+      - name: Clonar o projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Iniciar a API
+        run: nohup npm start > api.log 2>&1 &
+
+      - name: Aguardar a API ficar de pé (/health)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fs "$BASE_URL/health" > /dev/null; then
+              echo "API disponível após ${i}s"
+              exit 0
+            fi
+            echo "Tentativa $i: API ainda não está de pé..."
+            sleep 1
+          done
+          echo "API não respondeu em 60s"
+          cat api.log
+          exit 1
+
+      - name: Executar os testes
+        run: npm test
+
+      - name: Publicar relatório dos testes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochawesome-report
+          path: mochawesome-report/
+          if-no-files-found: ignore
+
+      - name: Logs da API
+        if: failure()
+        run: cat api.log
